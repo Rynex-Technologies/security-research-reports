@@ -1,0 +1,10 @@
+Domain/
+Source Code/
+sanitization-log.md
+Finding-*/
+evidence/
+*.zip
+*.docx
+*.png
+*.jpg
+.DS_Store
