@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140" role="img" aria-label="Repository statistics">
+  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DF9FF"/><stop offset="1" stop-color="#00A8FF"/></linearGradient>
+    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00E5FF" stop-opacity="0.08"/><stop offset="1" stop-color="#0077FF" stop-opacity="0.02"/></linearGradient>
+  </defs>
+  
+  <g transform="translate(30 14)">
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.10;1" dur="1.6s" fill="freeze"/>
+    <rect width="270" height="112" rx="16" fill="#08122A" stroke="#00E5FF" stroke-width="1.4">
+      <animate attributeName="stroke-opacity" values="0.25;0.8;0.25" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1" y="1" width="268" height="110" rx="15" fill="url(#cg)"/>
+    <text x="135" y="62" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="50" font-weight="800" fill="url(#ng)">35</text>
+    <text x="135" y="88" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#9DB4D6">Sanitized reports</text>
+    <rect x="95" y="100" width="80" height="3" rx="1.5" fill="#00E5FF">
+      <animate attributeName="width" values="20;80;20" dur="3.6s" begin="0.0s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="125;95;125" dur="3.6s" begin="0.0s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g transform="translate(320 14)">
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.25;1" dur="1.6s" fill="freeze"/>
+    <rect width="270" height="112" rx="16" fill="#08122A" stroke="#00E5FF" stroke-width="1.4">
+      <animate attributeName="stroke-opacity" values="0.25;0.8;0.25" dur="4s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1" y="1" width="268" height="110" rx="15" fill="url(#cg)"/>
+    <text x="135" y="62" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="50" font-weight="800" fill="url(#ng)">3</text>
+    <text x="135" y="88" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#9DB4D6">Web application</text>
+    <rect x="95" y="100" width="80" height="3" rx="1.5" fill="#00E5FF">
+      <animate attributeName="width" values="20;80;20" dur="3.6s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="125;95;125" dur="3.6s" begin="0.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g transform="translate(610 14)">
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.40;1" dur="1.6s" fill="freeze"/>
+    <rect width="270" height="112" rx="16" fill="#08122A" stroke="#00E5FF" stroke-width="1.4">
+      <animate attributeName="stroke-opacity" values="0.25;0.8;0.25" dur="4s" begin="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1" y="1" width="268" height="110" rx="15" fill="url(#cg)"/>
+    <text x="135" y="62" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="50" font-weight="800" fill="url(#ng)">32</text>
+    <text x="135" y="88" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#9DB4D6">Source code review</text>
+    <rect x="95" y="100" width="80" height="3" rx="1.5" fill="#00E5FF">
+      <animate attributeName="width" values="20;80;20" dur="3.6s" begin="1.0s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="125;95;125" dur="3.6s" begin="1.0s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g transform="translate(900 14)">
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.55;1" dur="1.6s" fill="freeze"/>
+    <rect width="270" height="112" rx="16" fill="#08122A" stroke="#00E5FF" stroke-width="1.4">
+      <animate attributeName="stroke-opacity" values="0.25;0.8;0.25" dur="4s" begin="1.7999999999999998s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1" y="1" width="268" height="110" rx="15" fill="url(#cg)"/>
+    <text x="135" y="62" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="50" font-weight="800" fill="url(#ng)">14</text>
+    <text x="135" y="88" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#9DB4D6">Sections per report</text>
+    <rect x="95" y="100" width="80" height="3" rx="1.5" fill="#00E5FF">
+      <animate attributeName="width" values="20;80;20" dur="3.6s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="125;95;125" dur="3.6s" begin="1.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
