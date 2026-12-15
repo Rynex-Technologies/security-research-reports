@@ -1,43 +1,37 @@
-<div align="center">
+<p align="center">
+  <img src="assets/logo.png" alt="Security Research Reports logo" width="220">
+</p>
 
-<img src="assets/banner.svg" alt="Security Research Reports" width="100%">
+<h1 align="center">Security Research Reports</h1>
 
-<br>
+<p align="center">
+  A curated, fully anonymized library of real-world vulnerability reports.<br>
+  Learn how professional security findings are discovered, proven, and written up.
+</p>
 
-![Reports](https://img.shields.io/badge/Reports-54-00E5FF?style=for-the-badge&labelColor=0B1220)
-![Web](https://img.shields.io/badge/Web_Application-18-00B4FF?style=for-the-badge&labelColor=0B1220)
-![Source Code](https://img.shields.io/badge/Source_Code-35-0077FF?style=for-the-badge&labelColor=0B1220)
-![Mobile](https://img.shields.io/badge/Mobile_Application-1-7DF9FF?style=for-the-badge&labelColor=0B1220)
-![Format](https://img.shields.io/badge/Format-Markdown_%2B_PDF-A78BFA?style=for-the-badge&labelColor=0B1220)
-![Sanitized](https://img.shields.io/badge/Status-Fully_Sanitized-3DDC97?style=for-the-badge&labelColor=0B1220)
-![License](https://img.shields.io/badge/License-MIT-FFD23F?style=for-the-badge&labelColor=0B1220)
+<p align="center">
+  <img alt="Reports" src="https://img.shields.io/badge/reports-54-0A8FD6?style=flat-square">
+  <img alt="Formats" src="https://img.shields.io/badge/formats-Markdown%20%2B%20PDF-6C7CFF?style=flat-square">
+  <img alt="Status" src="https://img.shields.io/badge/status-sanitized-3DDC97?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-FFD23F?style=flat-square">
+</p>
 
-<br>
+---
 
-**A curated, fully anonymized library of real-world vulnerability reports.**
-**Read them to learn how professional security findings are discovered, proven, and written up.**
+## Contents
 
-<br>
-
-[About](#about) &nbsp;|&nbsp;
-[Structure](#repository-structure) &nbsp;|&nbsp;
-[Report Anatomy](#anatomy-of-a-report) &nbsp;|&nbsp;
-[Catalogue](#report-catalogue) &nbsp;|&nbsp;
-[Templates](#templates) &nbsp;|&nbsp;
-[How to Learn](#how-to-use-this-repository) &nbsp;|&nbsp;
-[Ethics](#sanitization-and-ethics) &nbsp;|&nbsp;
-[Contributing](#contributing) &nbsp;|&nbsp;
-[Contributors](#contributors)
-
-</div>
-
-<img src="assets/divider.svg" alt="" width="100%">
-
-<div align="center">
-<img src="assets/stats.svg" alt="Repository statistics" width="100%">
-</div>
-
-<img src="assets/divider.svg" alt="" width="100%">
+- [About](#about)
+- [Repository Structure](#repository-structure)
+- [Anatomy of a Report](#anatomy-of-a-report)
+- [Report Catalogue](#report-catalogue)
+- [Templates](#templates)
+- [How to Use This Repository](#how-to-use-this-repository)
+- [Sanitization and Ethics](#sanitization-and-ethics)
+- [Contributing](#contributing)
+- [Roadmap](#roadmap)
+- [Contributors](#contributors)
+- [Contact](#contact)
+- [License](#license)
 
 ## About
 
@@ -52,20 +46,18 @@ This repository is a study collection built from real bug bounty and security re
 | **Formats** | Markdown reports (text-only evidence) and PDF reports (formal documents) |
 | **Audience** | Bug bounty hunters, pentesters, students, and teams building their own reporting standard |
 
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## Repository Structure
 
 ```text
 security-research-reports/
 ├── README.md
-├── CONTRIBUTING.md                 # how to add or improve a report
+├── CONTRIBUTING.md
 ├── LICENSE
-├── templates/                      # Markdown and PDF report templates
-├── web-application/                # 3 Markdown + 15 PDF reports
-├── source-code/                    # 32 Markdown + 3 PDF reports
-├── mobile-application/             # 1 PDF report
-└── assets/                         # banner, dividers and logo used by this README
+├── templates/              # Markdown and PDF report templates
+├── web-application/        # 3 Markdown + 15 PDF reports
+├── source-code/            # 32 Markdown + 3 PDF reports
+├── mobile-application/     # 1 PDF report
+└── assets/                 # logo used by this README
 ```
 
 | Folder | Markdown | PDF | Total | What you will find |
@@ -75,59 +67,39 @@ security-research-reports/
 | [`mobile-application/`](mobile-application/) | 0 | 1 | **1** | Mobile application findings |
 | | **35** | **19** | **54** | |
 
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## Anatomy of a Report
 
-Every **Markdown report** follows the **same 14 sections in the same order**. Once you know the layout, you can read any report quickly, and you can reuse the structure for your own submissions. The **PDF reports** are formal documents with the same building blocks: summary, description, evidence, impact, severity, and remediation.
+Every **Markdown report** follows the same 14 sections in the same order, so once you know the layout you can read any report quickly and reuse the structure for your own submissions. The **PDF reports** are formal documents with the same building blocks: summary, description, evidence, impact, severity, and remediation.
 
 | # | Section | What it answers |
 |---|---|---|
-| 1 | **Executive Summary** | What was found and why a non-technical reader should care |
-| 2 | **Vulnerability Description** | What the flaw is and why it exists |
-| 3 | **Affected Component** | Where it lives, described generically |
-| 4 | **Root Cause Analysis** | The underlying defect, with a trimmed code snippet for source reviews |
-| 5 | **Prerequisites and Attack Scenario** | Who can exploit it and under what conditions |
-| 6 | **Steps to Reproduce** | A minimal, numbered, repeatable path |
-| 7 | **Proof of Concept** | Redacted requests, commands, or code that demonstrate the issue |
-| 8 | **Evidence** | Observations written as text, in an ID-based table |
-| 9 | **Impact** | Confidentiality, integrity, availability, and business impact |
-| 10 | **Severity Justification** | Why the CVSS metrics were chosen |
-| 11 | **Remediation** | Immediate and long-term fixes, often as a diff |
-| 12 | **Key Takeaways for Learners** | The lesson this report teaches |
-| 13 | **Timeline** | Relative days only, never real dates |
-| 14 | **References** | Generic public references such as CWE and OWASP |
+| 1 | Executive Summary | What was found and why a non-technical reader should care |
+| 2 | Vulnerability Description | What the flaw is and why it exists |
+| 3 | Affected Component | Where it lives, described generically |
+| 4 | Root Cause Analysis | The underlying defect, with a trimmed code snippet for source reviews |
+| 5 | Prerequisites and Attack Scenario | Who can exploit it and under what conditions |
+| 6 | Steps to Reproduce | A minimal, numbered, repeatable path |
+| 7 | Proof of Concept | Redacted requests, commands, or code that demonstrate the issue |
+| 8 | Evidence | Observations written as text, in an ID-based table |
+| 9 | Impact | Confidentiality, integrity, availability, and business impact |
+| 10 | Severity Justification | Why the CVSS metrics were chosen |
+| 11 | Remediation | Immediate and long-term fixes, often as a diff |
+| 12 | Key Takeaways for Learners | The lesson this report teaches |
+| 13 | Timeline | Relative days only, never real dates |
+| 14 | References | Generic public references such as CWE and OWASP |
 
-Each Markdown report also opens with a metadata table: Report ID, category, severity, CVSS v3.1 vector, CWE, OWASP mapping, affected component, and status.
+Each Markdown report opens with a metadata table: Report ID, category, severity, CVSS v3.1 vector, CWE, OWASP mapping, affected component, and status.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0B1530','primaryTextColor':'#E6F7FF','primaryBorderColor':'#00E5FF','lineColor':'#00B4FF','secondaryColor':'#0B1530','tertiaryColor':'#060B16','fontFamily':'Segoe UI, Arial, sans-serif'}}}%%
-flowchart LR
-    A([Discover]) --> B([Validate])
-    B --> C([Document])
-    C --> D([Sanitize])
-    D --> E([Peer review])
-    E --> F([Publish])
-```
-
-<img src="assets/divider.svg" alt="" width="100%">
+Typical workflow behind each report: **Discover, Validate, Document, Sanitize, Peer review, Publish.**
 
 ## Report Catalogue
-
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'pie1':'#00B4FF','pie2':'#0077FF','pie3':'#7DF9FF','pieTitleTextColor':'#00B4FF','pieSectionTextColor':'#061018','pieLegendTextColor':'#9DB4D6','pieStrokeColor':'#060B16','pieOuterStrokeColor':'#060B16'}}}%%
-pie showData title Reports by category
-    "Web application" : 18
-    "Source code review" : 35
-    "Mobile application" : 1
-```
 
 ### Markdown reports
 
 Open any group below to see its reports.
 
 <details>
-<summary><b>Web Application</b> &nbsp;(3 reports)</summary>
+<summary><b>Web Application</b> (3 reports)</summary>
 
 <br>
 
@@ -140,7 +112,7 @@ Open any group below to see its reports.
 </details>
 
 <details>
-<summary><b>Source Code: Symlink and Path Handling</b> &nbsp;(8 reports)</summary>
+<summary><b>Source Code: Symlink and Path Handling</b> (8 reports)</summary>
 
 <br>
 
@@ -158,7 +130,7 @@ Open any group below to see its reports.
 </details>
 
 <details>
-<summary><b>Source Code: Injection and Code Generation</b> &nbsp;(8 reports)</summary>
+<summary><b>Source Code: Injection and Code Generation</b> (8 reports)</summary>
 
 <br>
 
@@ -176,7 +148,7 @@ Open any group below to see its reports.
 </details>
 
 <details>
-<summary><b>Source Code: Credentials and TLS</b> &nbsp;(8 reports)</summary>
+<summary><b>Source Code: Credentials and TLS</b> (8 reports)</summary>
 
 <br>
 
@@ -194,7 +166,7 @@ Open any group below to see its reports.
 </details>
 
 <details>
-<summary><b>Source Code: Client-Side, Sandbox and DoS</b> &nbsp;(8 reports)</summary>
+<summary><b>Source Code: Client-Side, Sandbox and DoS</b> (8 reports)</summary>
 
 <br>
 
@@ -221,8 +193,6 @@ Formal report documents. GitHub previews a PDF when you open it, and you can dow
 | Source code review | 3 | [`source-code/`](source-code/) |
 | Mobile application | 1 | [`mobile-application/`](mobile-application/) |
 
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## Templates
 
 Two ready-to-use templates live in [`templates/`](templates/). Pick the one that fits how the report will be shared.
@@ -231,8 +201,6 @@ Two ready-to-use templates live in [`templates/`](templates/). Pick the one that
 |---|---|---|
 | [`report-template.md`](templates/report-template.md) | Markdown | A single finding written up in the 14-section layout, ready to add to this repository |
 | [`vapt-engagement-report-template.pdf`](templates/vapt-engagement-report-template.pdf) | PDF | A full, client-style VAPT report: cover, scope, methodology, findings summary, detailed findings, conclusion |
-
-<img src="assets/divider.svg" alt="" width="100%">
 
 ## How to Use This Repository
 
@@ -253,13 +221,11 @@ Two ready-to-use templates live in [`templates/`](templates/). Pick the one that
 
 - Adopt the templates as your internal standard so every report reads the same way.
 
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## Sanitization and Ethics
 
 All content here is written for **education and professional development**.
 
-- Targets, organizations, vendors, products, and people are **anonymized**.
+- Targets, organizations, vendors, products, and people are anonymized.
 - Domains, hostnames, IP addresses, and endpoints are replaced with placeholders.
 - Real dates, version numbers, and exact record counts are removed.
 - Credentials, tokens, keys, and personal data are replaced with `[REDACTED]`.
@@ -267,8 +233,6 @@ All content here is written for **education and professional development**.
 
 > [!WARNING]
 > Do not use the techniques described here against systems you do not own or do not have explicit written permission to test. Always follow the rules of the program or the scope of your engagement.
-
-<img src="assets/divider.svg" alt="" width="100%">
 
 ## Contributing
 
@@ -288,8 +252,6 @@ Report IDs:
 | `source-code/` | `RPT-SRC-###` |
 | `mobile-application/` | `RPT-MOB-###` |
 
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## Roadmap
 
 - [x] Web application reports
@@ -300,38 +262,34 @@ Report IDs:
 - [ ] Severity and CWE index across all reports
 - [ ] CVSS and report-writing cheat sheet
 
-<img src="assets/divider.svg" alt="" width="100%">
-
 ## Contributors
-
-<div align="center">
 
 <table>
   <tr>
     <td align="center" width="200">
       <a href="https://github.com/msaadraj">
-        <img src="https://github.com/msaadraj.png?size=120" width="100" alt="Muhammad Saad"><br>
+        <img src="https://github.com/msaadraj.png?size=120" width="90" alt="Muhammad Saad"><br>
         <b>Muhammad Saad</b>
       </a><br>
       <sub>Maintainer and researcher</sub>
     </td>
     <td align="center" width="200">
       <a href="https://github.com/MuhammadZain2038">
-        <img src="https://github.com/MuhammadZain2038.png?size=120" width="100" alt="Muhammad Zain"><br>
+        <img src="https://github.com/MuhammadZain2038.png?size=120" width="90" alt="Muhammad Zain"><br>
         <b>Muhammad Zain</b>
       </a><br>
       <sub>Contributor and moderator</sub>
     </td>
     <td align="center" width="200">
       <a href="https://github.com/ben-slates">
-        <img src="https://github.com/ben-slates.png?size=120" width="100" alt="Benjamin Andrew Slates"><br>
+        <img src="https://github.com/ben-slates.png?size=120" width="90" alt="Benjamin Andrew Slates"><br>
         <b>Benjamin Andrew Slates</b>
       </a><br>
       <sub>Contributor</sub>
     </td>
     <td align="center" width="200">
       <a href="https://github.com/rynexsecurity">
-        <img src="https://github.com/rynexsecurity.png?size=120" width="100" alt="Rynex Security"><br>
+        <img src="https://github.com/rynexsecurity.png?size=120" width="90" alt="Rynex Security"><br>
         <b>Rynex Security</b>
       </a><br>
       <sub>Organization</sub>
@@ -340,10 +298,6 @@ Report IDs:
 </table>
 
 Want to see your name here? Add a report or improve one and open a pull request.
-
-</div>
-
-<img src="assets/divider.svg" alt="" width="100%">
 
 ## Contact
 
@@ -358,7 +312,3 @@ Found a mistake, or something in a report that still looks identifying? Please o
 ## License
 
 Released under the [MIT License](LICENSE).
-
-<br>
-
-<img src="assets/footer.svg" alt="Hack ethically. Report responsibly." width="100%">
