@@ -4,10 +4,11 @@
 
 <br>
 
-![Reports](https://img.shields.io/badge/Reports-35-00E5FF?style=for-the-badge&labelColor=0B1220)
-![Web](https://img.shields.io/badge/Web_Application-3-00B4FF?style=for-the-badge&labelColor=0B1220)
-![Source Code](https://img.shields.io/badge/Source_Code-32-0077FF?style=for-the-badge&labelColor=0B1220)
-![Format](https://img.shields.io/badge/Format-Markdown-7DF9FF?style=for-the-badge&labelColor=0B1220)
+![Reports](https://img.shields.io/badge/Reports-54-00E5FF?style=for-the-badge&labelColor=0B1220)
+![Web](https://img.shields.io/badge/Web_Application-18-00B4FF?style=for-the-badge&labelColor=0B1220)
+![Source Code](https://img.shields.io/badge/Source_Code-35-0077FF?style=for-the-badge&labelColor=0B1220)
+![Mobile](https://img.shields.io/badge/Mobile_Application-1-7DF9FF?style=for-the-badge&labelColor=0B1220)
+![Format](https://img.shields.io/badge/Format-Markdown_%2B_PDF-A78BFA?style=for-the-badge&labelColor=0B1220)
 ![Sanitized](https://img.shields.io/badge/Status-Fully_Sanitized-3DDC97?style=for-the-badge&labelColor=0B1220)
 ![License](https://img.shields.io/badge/License-MIT-FFD23F?style=for-the-badge&labelColor=0B1220)
 
@@ -19,8 +20,10 @@
 <br>
 
 [About](#about) &nbsp;|&nbsp;
+[Structure](#repository-structure) &nbsp;|&nbsp;
 [Report Anatomy](#anatomy-of-a-report) &nbsp;|&nbsp;
 [Catalogue](#report-catalogue) &nbsp;|&nbsp;
+[Templates](#templates) &nbsp;|&nbsp;
 [How to Learn](#how-to-use-this-repository) &nbsp;|&nbsp;
 [Ethics](#sanitization-and-ethics) &nbsp;|&nbsp;
 [Contributing](#contributing) &nbsp;|&nbsp;
@@ -40,13 +43,13 @@
 
 Writing a good vulnerability report is a skill of its own. Finding the bug is only half of the job: the other half is explaining the root cause clearly, proving impact without overstating it, and giving the reader a fix they can act on.
 
-This repository is a study collection built from real bug bounty and security research work done by the **Rynex Security** team. Every report has been rewritten into one consistent template and stripped of anything that could identify the original target, so you can focus on **how the report is built** rather than who it was written for.
+This repository is a study collection built from real bug bounty and security research work done by the **Rynex Security** team. Every report has been rewritten and stripped of anything that could identify the original target, so you can focus on **how the report is built** rather than who it was written for.
 
 | | |
 |---|---|
 | **Goal** | Teach what a professional security report looks like, section by section |
-| **Scope** | Web application reports and source code review reports |
-| **Format** | Plain Markdown, no screenshots, evidence expressed as text, redacted HTTP and code |
+| **Scope** | Web application, source code review, and mobile application reports |
+| **Formats** | Markdown reports (text-only evidence) and PDF reports (formal documents) |
 | **Audience** | Bug bounty hunters, pentesters, students, and teams building their own reporting standard |
 
 <img src="assets/divider.svg" alt="" width="100%">
@@ -56,20 +59,27 @@ This repository is a study collection built from real bug bounty and security re
 ```text
 security-research-reports/
 ├── README.md
-├── CONTRIBUTING.md             # how to add or improve a report
+├── CONTRIBUTING.md                 # how to add or improve a report
 ├── LICENSE
-├── templates/
-│   └── report-template.md      # the 14-section template every report follows
-├── web-application/            # web findings (misconfiguration, access control, exposure)
-├── source-code/                # source code review findings (injection, symlinks, TLS, DoS)
-└── assets/                     # animated banner, dividers and logo used by this README
+├── templates/                      # Markdown and PDF report templates
+├── web-application/                # 3 Markdown + 15 PDF reports
+├── source-code/                    # 32 Markdown + 3 PDF reports
+├── mobile-application/             # 1 PDF report
+└── assets/                         # banner, dividers and logo used by this README
 ```
+
+| Folder | Markdown | PDF | Total | What you will find |
+|---|---:|---:|---:|---|
+| [`web-application/`](web-application/) | 3 | 15 | **18** | Misconfiguration, access control, exposure, injection, authentication |
+| [`source-code/`](source-code/) | 32 | 3 | **35** | Injection, symlinks and temp files, TLS, credentials, sandbox escapes, DoS |
+| [`mobile-application/`](mobile-application/) | 0 | 1 | **1** | Mobile application findings |
+| | **35** | **19** | **54** | |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
 ## Anatomy of a Report
 
-Every report in this repository follows the **same 14 sections in the same order**. Once you know the layout, you can read any report quickly, and you can reuse the structure for your own submissions.
+Every **Markdown report** follows the **same 14 sections in the same order**. Once you know the layout, you can read any report quickly, and you can reuse the structure for your own submissions. The **PDF reports** are formal documents with the same building blocks: summary, description, evidence, impact, severity, and remediation.
 
 | # | Section | What it answers |
 |---|---|---|
@@ -88,7 +98,7 @@ Every report in this repository follows the **same 14 sections in the same order
 | 13 | **Timeline** | Relative days only, never real dates |
 | 14 | **References** | Generic public references such as CWE and OWASP |
 
-Each report also opens with a metadata table: Report ID, category, severity, CVSS v3.1 vector, CWE, OWASP mapping, affected component, and status.
+Each Markdown report also opens with a metadata table: Report ID, category, severity, CVSS v3.1 vector, CWE, OWASP mapping, affected component, and status.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0B1530','primaryTextColor':'#E6F7FF','primaryBorderColor':'#00E5FF','lineColor':'#00B4FF','secondaryColor':'#0B1530','tertiaryColor':'#060B16','fontFamily':'Segoe UI, Arial, sans-serif'}}}%%
@@ -105,14 +115,14 @@ flowchart LR
 ## Report Catalogue
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'pie1':'#00E5FF','pie2':'#00B4FF','pie3':'#0077FF','pie4':'#7DF9FF','pie5':'#3DDC97','pieTitleTextColor':'#00B4FF','pieSectionTextColor':'#061018','pieLegendTextColor':'#9DB4D6','pieStrokeColor':'#060B16','pieOuterStrokeColor':'#060B16'}}}%%
-pie showData title Reports by theme
-    "Web application" : 3
-    "Symlink and path handling" : 8
-    "Injection and code generation" : 8
-    "Credentials and TLS" : 8
-    "Client-side, sandbox and DoS" : 8
+%%{init: {'theme':'base','themeVariables':{'pie1':'#00B4FF','pie2':'#0077FF','pie3':'#7DF9FF','pieTitleTextColor':'#00B4FF','pieSectionTextColor':'#061018','pieLegendTextColor':'#9DB4D6','pieStrokeColor':'#060B16','pieOuterStrokeColor':'#060B16'}}}%%
+pie showData title Reports by category
+    "Web application" : 18
+    "Source code review" : 35
+    "Mobile application" : 1
 ```
+
+### Markdown reports
 
 Open any group below to see its reports.
 
@@ -201,25 +211,47 @@ Open any group below to see its reports.
 
 </details>
 
+### PDF reports
+
+Formal report documents. GitHub previews a PDF when you open it, and you can download it from the file page.
+
+| Folder | PDF reports | Browse |
+|---|---:|---|
+| Web application | 15 | [`web-application/`](web-application/) |
+| Source code review | 3 | [`source-code/`](source-code/) |
+| Mobile application | 1 | [`mobile-application/`](mobile-application/) |
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+## Templates
+
+Two ready-to-use templates live in [`templates/`](templates/). Pick the one that fits how the report will be shared.
+
+| Template | Format | Use it for |
+|---|---|---|
+| [`report-template.md`](templates/report-template.md) | Markdown | A single finding written up in the 14-section layout, ready to add to this repository |
+| [`vapt-engagement-report-template.pdf`](templates/vapt-engagement-report-template.pdf) | PDF | A full, client-style VAPT report: cover, scope, methodology, findings summary, detailed findings, conclusion |
+
 <img src="assets/divider.svg" alt="" width="100%">
 
 ## How to Use This Repository
 
 **If you are new to reporting**
 
-1. Read the [report template](templates/report-template.md) once to learn the 14 sections.
+1. Read the [Markdown template](templates/report-template.md) once to learn the 14 sections.
 2. Open one web report and one source code report and compare how each section is written.
-3. Pay attention to the **Key Takeaways for Learners** section at the end of each report.
+3. Pay attention to the **Key Takeaways for Learners** section at the end of each Markdown report.
+4. Open a PDF report and the [PDF template](templates/vapt-engagement-report-template.pdf) to see how a finding looks inside a formal deliverable.
 
 **If you already write reports**
 
 - Use the catalogue to find the vulnerability class you are working on and compare how root cause, impact, and severity are justified.
-- Borrow the evidence table pattern (E-01, E-02, ...) to present proof without screenshots.
+- Borrow the evidence table pattern (E-01, E-02, ...) to present proof clearly.
 - Check how the remediation section pairs an immediate fix with long-term hardening.
 
 **If you lead a team**
 
-- Adopt the template as your internal standard so every report reads the same way.
+- Adopt the templates as your internal standard so every report reads the same way.
 
 <img src="assets/divider.svg" alt="" width="100%">
 
@@ -243,12 +275,18 @@ All content here is written for **education and professional development**.
 Contributions are welcome, from new reports to wording fixes. The short version:
 
 1. Fork or branch from `main`.
-2. Copy `templates/report-template.md` and fill in every section.
+2. Copy a template from [`templates/`](templates/) and fill in every section.
 3. Sanitize before you commit (see the checklist in [CONTRIBUTING.md](CONTRIBUTING.md)).
 4. Name the file in lowercase with hyphens, for example `exposed-env-file-discloses-credentials.md`.
-5. Open a pull request using a clear commit prefix such as `docs(web):` or `docs(src):`.
+5. Open a pull request using a clear commit prefix such as `docs(web):`, `docs(src):`, or `docs(mobile):`.
 
-Report IDs follow `RPT-WEB-###` for web reports and `RPT-SRC-###` for source code reports.
+Report IDs:
+
+| Folder | Pattern |
+|---|---|
+| `web-application/` | `RPT-WEB-###` |
+| `source-code/` | `RPT-SRC-###` |
+| `mobile-application/` | `RPT-MOB-###` |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
@@ -256,8 +294,9 @@ Report IDs follow `RPT-WEB-###` for web reports and `RPT-SRC-###` for source cod
 
 - [x] Web application reports
 - [x] Source code review reports
-- [ ] Android application reports
-- [ ] PDF editions of selected reports
+- [x] PDF reports and PDF template
+- [x] Mobile application reports (first report added)
+- [ ] More mobile application reports (Android and iOS)
 - [ ] Severity and CWE index across all reports
 - [ ] CVSS and report-writing cheat sheet
 
@@ -275,6 +314,13 @@ Report IDs follow `RPT-WEB-###` for web reports and `RPT-SRC-###` for source cod
         <b>Muhammad Saad</b>
       </a><br>
       <sub>Maintainer and researcher</sub>
+    </td>
+    <td align="center" width="200">
+      <a href="https://github.com/MuhammadZain2038">
+        <img src="https://github.com/MuhammadZain2038.png?size=120" width="100" alt="Muhammad Zain"><br>
+        <b>Muhammad Zain</b>
+      </a><br>
+      <sub>Contributor and moderator</sub>
     </td>
     <td align="center" width="200">
       <a href="https://github.com/ben-slates">
